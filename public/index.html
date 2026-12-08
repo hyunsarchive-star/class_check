@@ -990,7 +990,7 @@ function instancesOf(t, days){
   const off=((t.weekday??5)+6)%7;
   let firstW = mondayOf(start); if(addDays(firstW,off)<start) firstW=addDays(firstW,7);
   const lastW = t.endedAt ? mondayOf(parseD(t.endedAt)) : mondayOf(today0());
-  let w = firstW; const minW = addDays(mondayOf(today0()), -7*8); if(w<minW) w=minW;
+  let w = firstW; const minW = addDays(lastW, -7*(t.endedAt?26:8)); if(w<minW) w=minW;   // 멈춘 할 일은 멈춘 날 기준으로 지난 기록을 보여요
   const mk = w => { const period=ymd(w); const idx=Math.round(dayDiff(w,firstW)/7); const num = t.numOn ? String((t.nums||{})[period] ?? ((+t.numStart||1)+idx)) : null;
     return {period, due:addDays(w,off), label:`${md(w)} 주`, round: idx+1, num, numLbl: num!==null ? `${num}${t.numUnit||""}` : ""}; };
   const out=[]; for(; w<=lastW; w=addDays(w,7)) out.push(mk(w));
